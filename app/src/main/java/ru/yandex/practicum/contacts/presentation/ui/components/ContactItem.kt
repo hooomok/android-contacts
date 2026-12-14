@@ -8,14 +8,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import ru.yandex.practicum.contacts.R
 import ru.yandex.practicum.contacts.data.models.Contact
 
 @Composable
 fun ContactItem(
     contact: Contact,
+    onOpen: () -> Unit,
+    onDial: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
+        onClick = onOpen,
         modifier = modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
@@ -35,7 +40,7 @@ fun ContactItem(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = contact.firstName.first().toString(),
+                        text = contact.displayName.take(1),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -46,7 +51,7 @@ fun ContactItem(
             
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${contact.firstName} ${contact.lastName}",
+                    text = contact.displayName,
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
@@ -56,13 +61,13 @@ fun ContactItem(
                 )
             }
             
-            IconButton(onClick = {  }) {
+            IconButton(onClick = onDial) {
                 Icon(
                     imageVector = Icons.Default.Phone,
-                    contentDescription = "Call",
+                    contentDescription = stringResource(R.string.dial),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
     }
-} 
+}

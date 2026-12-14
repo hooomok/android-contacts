@@ -18,6 +18,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionState
 import com.google.accompanist.permissions.isGranted
 import ru.yandex.practicum.contacts.R
+import ru.yandex.practicum.contacts.data.models.Contact
 import ru.yandex.practicum.contacts.presentation.country.CountryCodeBottomSheet
 import ru.yandex.practicum.contacts.presentation.messengers.MessengersBottomSheet
 import ru.yandex.practicum.contacts.presentation.sorting.SortBottomSheet
@@ -27,6 +28,9 @@ import ru.yandex.practicum.contacts.presentation.ui.components.ContactItem
 @Composable
 fun ContactsScreen(
     permissionState: PermissionState,
+    onSettings: () -> Unit,
+    onContactClick: (Contact) -> Unit,
+    onDial: (String) -> Unit,
     viewModel: ContactsViewModel = viewModel(
         factory = ContactsViewModelFactory(LocalContext.current)
     )
@@ -46,6 +50,7 @@ fun ContactsScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
+                    if (!permissionState.status.isGranted) return@TopAppBar
                     IconButton(onClick = { showSortBottomSheet = true }) {
                         Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.menu_sort))
                     }
@@ -83,7 +88,10 @@ fun ContactsScreen(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Button(onClick = { permissionState.launchPermissionRequest() }) {
-                            Text(stringResource( R.string.ask_permission_button))
+                            Text(stringResource(R.string.ask_permission_button))
+                        }
+                        TextButton(onClick = onSettings) {
+                            Text(stringResource(R.string.go_to_settings))
                         }
                     }
                 }
@@ -105,13 +113,23 @@ fun ContactsScreen(
                             )
                         }
                         
+                        val contacts = viewModel.getFilteredAndSortedContacts()
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            items(viewModel.getFilteredAndSortedContacts()) { contact ->
-                                ContactItem(contact = contact)
+                            if (contacts.isEmpty() && viewModel.loaded) {
+                                item {
+                                    Text(stringResource(if (viewModel.contacts.isEmpty()) R.string.no_contacts else R.string.nothing_found))
+                                }
+                            }
+                            items(contacts) { contact ->
+                                ContactItem(
+                                    contact = contact,
+                                    onOpen = { onContactClick(contact) },
+                                    onDial = { onDial(contact.phoneNumber) }
+                                )
                             }
                         }
                     }

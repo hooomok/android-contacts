@@ -10,12 +10,8 @@
     <string name="go_to_settings">Перейти в настройки</string>
     <string name="close">Закрыть</string>
 
-    <string name="reset">Сбросить</string>
-    <string name="apply">Применить</string>
-
     <string name="sort_by_default">Отсортировать по</string>
 
-    <string name="filter_contact_type_all">Выбрать все</string>
     <string name="filter_contact_type_telegram">Telegram</string>
     <string name="filter_contact_type_whatsapp">WhatsApp</string>
     <string name="filter_contact_type_viber">Viber</string>
@@ -27,7 +23,26 @@
     <string name="filter_by_country_code">Фильтр по коду страны</string>
     <string name="filter_by_messaging_app">Фильтр по приложению</string>
 
-
-    <string name="permission_required_message">Чтобы отобразить контакты, необходим доступ к списку контактов на устройстве</string>"
-    <string name="ask_permission_button">Разрешить доступ</string>"
+    <string name="permission_required_message">Чтобы отобразить контакты, необходим доступ к списку контактов на устройстве</string>
+    <string name="ask_permission_button">Разрешить доступ</string>
+    <string name="back">Назад</string>
+    <string name="contact_details">Карточка контакта</string>
+    <string name="dial">Позвонить</string>
+    <string name="write_email">Написать письмо</string>
+    <string name="no_handler">Нет приложения для этого действия</string>
+    <string name="no_contacts">Нет контактов с номером телефона</string>
+    <string name="name_asc">Имени (А–Я)</string>
+    <string name="name_desc">Имени (Я–А)</string>
+    <string name="last_name_asc">Фамилии (А–Я)</string>
+    <string name="last_name_desc">Фамилии (Я–А)</string>
+    <string name="country_1">США и Канада</string>
+    <string name="country_44">Великобритания</string>
+    <string name="country_49">Германия</string>
+    <string name="country_33">Франция</string>
+    <string name="country_7">Россия и Казахстан</string>
+    <string name="country_86">Китай</string>
+    <string name="country_81">Япония</string>
+    <string name="country_91">Индия</string>
+    <string name="country_61">Австралия</string>
+    <string name="country_55">Бразилия</string>
 </resources>

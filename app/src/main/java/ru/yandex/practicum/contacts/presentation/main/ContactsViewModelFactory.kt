@@ -10,10 +10,10 @@ class ContactsViewModelFactory(private val context: Context) : ViewModelProvider
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(ContactsViewModel::class.java)) {
-            val repository = ContactsRepositoryImpl(context)
+            val repository = ContactsRepositoryImpl(context.applicationContext)
             val getContactsUseCase = GetContactsUseCase(repository)
             return ContactsViewModel(getContactsUseCase) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }
-} 
+}

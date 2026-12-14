@@ -34,11 +34,10 @@ class ContactsViewModel(
     var isSearchVisible by mutableStateOf(false)
         private set
     
-    var hasContactsPermission by mutableStateOf(false)
+    var loaded by mutableStateOf(false)
         private set
     
     fun onPermissionGranted() {
-        hasContactsPermission = true
         loadContacts()
     }
     
@@ -46,6 +45,7 @@ class ContactsViewModel(
         getContactsUseCase()
             .onEach { contactsList ->
                 contacts = contactsList
+                loaded = true
             }
             .launchIn(viewModelScope)
     }
@@ -68,13 +68,14 @@ class ContactsViewModel(
     
     fun toggleSearchVisibility() {
         isSearchVisible = !isSearchVisible
+        if (!isSearchVisible) searchQuery = ""
     }
     
     fun getFilteredAndSortedContacts(): List<Contact> {
         return contacts
             .filter { contact ->
-                val matchesSearch = contact.firstName.contains(searchQuery, ignoreCase = true) ||
-                        contact.lastName.contains(searchQuery, ignoreCase = true)
+                val matchesSearch = contact.displayName.contains(searchQuery.trim(), ignoreCase = true) ||
+                        contact.phoneNumber.contains(searchQuery.trim())
                 val matchesMessagingApps = selectedMessagingApps.isEmpty() ||
                         contact.messagingApps.any { it in selectedMessagingApps }
                 val matchesCountryCode = selectedCountryCodes.isEmpty() ||

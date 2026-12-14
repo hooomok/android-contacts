@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Checkbox
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,7 +27,7 @@ fun SortBottomSheet(
         items = SortOrder.entries,
         selectedItems = setOf(currentSortOrder),
         onItemsSelected = { selected ->
-            selected.firstOrNull()?.let { onSortOrderSelected(it) }
+            onSortOrderSelected(selected.firstOrNull { it != currentSortOrder } ?: currentSortOrder)
         },
         onDismiss = onDismiss
     ) { sortOrder, isSelected ->
@@ -51,13 +51,20 @@ private fun SortOrderOption(
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Checkbox(
-            checked = isSelected,
-            onCheckedChange = { onSortOrderSelected(sortOrder) }
+        RadioButton(
+            selected = isSelected,
+            onClick = { onSortOrderSelected(sortOrder) }
         )
         Spacer(modifier = Modifier.width(16.dp))
         Text(
-            sortOrder.displayName
+            stringResource(
+                when (sortOrder) {
+                    SortOrder.NAME_ASC -> R.string.name_asc
+                    SortOrder.NAME_DESC -> R.string.name_desc
+                    SortOrder.LAST_NAME_ASC -> R.string.last_name_asc
+                    SortOrder.LAST_NAME_DESC -> R.string.last_name_desc
+                }
+            )
         )
     }
 }

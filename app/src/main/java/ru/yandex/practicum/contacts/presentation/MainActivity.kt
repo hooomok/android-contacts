@@ -1,7 +1,10 @@
 package ru.yandex.practicum.contacts.presentation
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -33,9 +36,16 @@ class MainActivity : ComponentActivity() {
                     LaunchedEffect(Unit) {
                         contactsPermissionState.launchPermissionRequest()
                     }
-                    ContactsScreen(permissionState = contactsPermissionState)
+                    ContactsScreen(
+                        permissionState = contactsPermissionState,
+                        onSettings = {
+                            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                        },
+                        onContactClick = { startActivity(ContactActivity.intent(this@MainActivity, it)) },
+                        onDial = { openDialer(it) }
+                    )
                 }
             }
         }
     }
-} 
+}

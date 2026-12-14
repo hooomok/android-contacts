@@ -5,8 +5,12 @@ data class Contact(
     val firstName: String,
     val lastName: String,
     val phoneNumber: String,
-    val messagingApps: List<MessagingApp> = emptyList()
-)
+    val messagingApps: List<MessagingApp> = emptyList(),
+    val email: String? = null
+) {
+    val displayName: String
+        get() = "$firstName $lastName".trim().ifBlank { phoneNumber }
+}
 
 enum class MessagingApp {
     TELEGRAM,

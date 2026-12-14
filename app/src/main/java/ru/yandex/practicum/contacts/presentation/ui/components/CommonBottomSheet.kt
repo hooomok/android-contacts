@@ -41,6 +41,7 @@ fun <T> CommonBottomSheet(
             ) {
                 Text(
                     text = title,
+                    modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleLarge
                 )
                 IconButton(onClick = onDismiss) {
@@ -83,4 +84,4 @@ fun <T> CommonBottomSheet(
             }
         }
     }
-} 
+}
